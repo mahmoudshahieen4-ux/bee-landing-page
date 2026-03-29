@@ -97,7 +97,7 @@
             </div>
           </div>
           <div class="bee-zone">
-            <img src="img/download (4).jpg" alt="Beekeeping illustration" />
+            <img src="img/Do Bees Eat Honey_ _ Sarai Chinwag.jpg" alt="Beekeeping illustration" />
           </div>
         </div>
       </section>
@@ -109,26 +109,86 @@
           </div>
           <div class="product-grid">
             <article class="product-card">
-              <h3>Wildflower Honey</h3>
-              <p>
-                A smooth, golden honey harvested from local wildflower blooms.
-                Perfect on toast, yogurt, and in baking.
-              </p>
+              <img src="img/product1.jpg" alt="Wildflower Honey jar" />
+              <div class="product-card-inner">
+                <div class="product-card-heading">
+                  <h3>Wildflower Honey</h3>
+                  <span class="product-price">$14</span>
+                </div>
+                <p>
+                  Smooth, golden honey harvested from local wildflower blooms.
+                  Perfect for toast, tea, and baking.
+                </p>
+              </div>
             </article>
             <article class="product-card">
-              <h3>Royal Nectar Blend</h3>
-              <p>
-                A rich seasonal blend with floral notes and a silky texture for
-                every pantry.
-              </p>
+              <img src="img/product2.jpg" alt="Royal nectar honey" />
+              <div class="product-card-inner">
+                <div class="product-card-heading">
+                  <h3>Royal Nectar Blend</h3>
+                  <span class="product-price">$18</span>
+                </div>
+                <p>
+                  A rich seasonal blend with floral notes and a silky texture.
+                  Great for coffee, yogurt, and gift boxes.
+                </p>
+              </div>
             </article>
             <article class="product-card">
-              <h3>Bee Wellness Set</h3>
-              <p>
-                A curated gift bundle featuring honey, beeswax products, and
-                pollen for natural wellness.
-              </p>
+              <img src="img/product3.jpg" alt="Bee wellness gift set" />
+              <div class="product-card-inner">
+                <div class="product-card-heading">
+                  <h3>Bee Wellness Set</h3>
+                  <span class="product-price">$24</span>
+                </div>
+                <p>
+                  A curated gift bundle featuring honey, beeswax treats, and
+                  wellness essentials.
+                </p>
+              </div>
             </article>
+            <article class="product-card extra-product hidden">
+              <img src="img/product4.jpg" alt="Forest blossom honey" />
+              <div class="product-card-inner">
+                <div class="product-card-heading">
+                  <h3>Forest Blossom</h3>
+                  <span class="product-price">$16</span>
+                </div>
+                <p>
+                  Wild blossom honey with a deep floral aroma, perfect for
+                  drizzling over cheese and fruit.
+                </p>
+              </div>
+            </article>
+            <article class="product-card extra-product hidden">
+              <img src="img/product5.jpg" alt="Honey gift set" />
+              <div class="product-card-inner">
+                <div class="product-card-heading">
+                  <h3>Gift Jar Trio</h3>
+                  <span class="product-price">$28</span>
+                </div>
+                <p>
+                  A beautiful gift set with three honey jars, great for sharing
+                  or special occasions.
+                </p>
+              </div>
+            </article>
+            <article class="product-card extra-product hidden">
+              <img src="img/product6.jpg" alt="Raw honey jar" />
+              <div class="product-card-inner">
+                <div class="product-card-heading">
+                  <h3>Raw Honey</h3>
+                  <span class="product-price">$20</span>
+                </div>
+                <p>
+                  Pure raw honey with rich texture and natural pollen for a
+                  wholesome pantry staple.
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="show-more-wrap">
+            <button class="show-more-btn" type="button">Show more products</button>
           </div>
         </div>
       </section>
@@ -190,6 +250,19 @@
             nav.classList.remove("open");
             navToggle.setAttribute("aria-expanded", "false");
           });
+        });
+      }
+
+      const showMoreBtn = document.querySelector('.show-more-btn');
+      const extraProducts = document.querySelectorAll('.product-card.extra-product');
+
+      if (showMoreBtn) {
+        showMoreBtn.addEventListener('click', () => {
+          const isHidden = extraProducts[0]?.classList.contains('hidden');
+          extraProducts.forEach((card) => {
+            card.classList.toggle('hidden', !isHidden);
+          });
+          showMoreBtn.textContent = isHidden ? 'Show fewer products' : 'Show more products';
         });
       }
     </script>
