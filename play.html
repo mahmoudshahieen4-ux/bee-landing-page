@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Honey Haven Market</title>
+    <link rel="stylesheet" href="play.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="content-fit header-row">
+        <div class="logo">Honey<span>Haven</span></div>
+        <button
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-label="Open navigation menu"
+        >
+          <span></span>
+        </button>
+        <nav>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section hero" id="home">
+        <div class="content-fit hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Pure Local Honey</span>
+            <h1>Delicious honey and bee-crafted products for every table.</h1>
+            <p>
+              Honey Haven brings you wildflower honey, specialty honey blends,
+              and handcrafted gift sets straight from trusted local apiaries.
+            </p>
+            <div class="hero-actions">
+              <a href="#products" class="btn btn-primary">View Products</a>
+              <a href="#contact" class="btn btn-secondary">Contact Us</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-cards">
+              <article class="hero-card card-flower">
+                <h3>Wildflower Honey</h3>
+                <p>Sweet floral honey for tea, toast, and desserts.</p>
+              </article>
+              <article class="hero-card card-leaf">
+                <h3>Golden Harvest</h3>
+                <p>Rich honey with warm notes from meadow blossoms.</p>
+              </article>
+              <article class="hero-card card-leaf1">
+                <h3>Bee Gift Set</h3>
+                <p>Gift-ready honey jars and beeswax treats.</p>
+              </article>
+              <article class="hero-card card-bg">
+                <h3>Forest Nectar</h3>
+                <p>Wild nectar sourced from local forest blooms.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about" id="about">
+        <div class="content-fit">
+          <div class="section-header">
+            <div>
+              <h2>About Honey Haven</h2>
+              <p>
+                We are a family-run honey market dedicated to sourcing pure,
+                natural honey from local beekeepers and delivering it fresh to
+                your door.
+              </p>
+            </div>
+          </div>
+          <div class="about-columns">
+            <div>
+              <h3>Our Promise</h3>
+              <p>
+                Deliver high-quality honey products with transparent sourcing,
+                sustainable beekeeping, and a commitment to supporting local
+                farms.
+              </p>
+            </div>
+            <div>
+              <h3>Our Selection</h3>
+              <p>
+                Curated honey jars, seasonal floral varieties, and wellness
+                products crafted for taste, nutrition, and everyday use.
+              </p>
+            </div>
+          </div>
+          <div class="bee-zone">
+            <img src="img/download (4).jpg" alt="Beekeeping illustration" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section products" id="products">
+        <div class="content-fit">
+          <div class="section-title-row">
+            <h2>Products</h2>
+          </div>
+          <div class="product-grid">
+            <article class="product-card">
+              <h3>Wildflower Honey</h3>
+              <p>
+                A smooth, golden honey harvested from local wildflower blooms.
+                Perfect on toast, yogurt, and in baking.
+              </p>
+            </article>
+            <article class="product-card">
+              <h3>Royal Nectar Blend</h3>
+              <p>
+                A rich seasonal blend with floral notes and a silky texture for
+                every pantry.
+              </p>
+            </article>
+            <article class="product-card">
+              <h3>Bee Wellness Set</h3>
+              <p>
+                A curated gift bundle featuring honey, beeswax products, and
+                pollen for natural wellness.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="content-fit">
+          <div class="section-header">
+            <div>
+              <h2>Get in touch</h2>
+              <p>
+                Reach us by email, WhatsApp, or schedule a tasting to explore
+                our honey products and gift sets.
+              </p>
+            </div>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-card">
+              <h3>Email</h3>
+              <p>
+                <a href="mailto:hello@honeyhaven.com">hello@honeyhaven.com</a>
+              </p>
+            </div>
+            <div class="contact-card">
+              <h3>Phone</h3>
+              <p><a href="tel:+1234567890">01007852868</a></p>
+            </div>
+            <div class="contact-card">
+              <h3>WhatsApp</h3>
+              <p>
+                <a
+                  href="https://wa.me/1234567890"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span class="whatsapp-icon">&#x1F4AC;</span> Chat on WhatsApp
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="container3D"></div>
+    <script type="module" src="play.js"></script>
+    <script>
+      const navToggle = document.querySelector(".nav-toggle");
+      const nav = document.querySelector("header nav");
+      const navLinks = document.querySelectorAll("header nav a");
+
+      if (navToggle && nav) {
+        navToggle.addEventListener("click", () => {
+          const isOpen = nav.classList.toggle("open");
+          navToggle.setAttribute("aria-expanded", isOpen.toString());
+        });
+
+        navLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            nav.classList.remove("open");
+            navToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
